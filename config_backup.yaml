@@ -1,0 +1,51 @@
+# ==============================================
+# 数据相关配置
+# ==============================================
+data:
+  # 数据根路径（相对项目根目录）
+  root_path: "../data/data_params25/"
+  # 各数据集文件名
+  train_file: "merged_data_train.csv"
+  valid_file: "merged_data_valid.csv"
+  # valid_file: null  # 若无需独立验证集，取消注释此行
+  test_file: "merged_data_test_apply.csv"
+  # 特征缩放开关（是否对X/y进行标准化）
+  scale_x: true
+  scale_y: true
+  # 验证集拆分比例（当valid_file为null时生效）
+  val_split_ratio: 0.2
+
+# ==============================================
+# 模型与输出路径配置
+# ==============================================
+paths:
+  # 模型保存路径（含检查点、最佳模型）
+  model_save: "models/"
+  # 预测结果输出路径（单独存放预测数据）
+  predictions: "../data/data_params25/" #"outputs/predictions/"
+  # 性能指标输出路径（如损失曲线、评估指标CSV）
+  metrics: "../data/data_params25/" #"outputs/metrics/"
+
+# ==============================================
+# 训练超参数配置
+# ==============================================
+training:
+  epochs: 1  # 临时调试用，正式训练建议增大（如100）
+  batch_size:
+    cpu: 512
+    gpu: 4096
+  early_stopping:
+    patience: 40  # 早停耐心值
+  optimizer:
+    initial_lr: 0.002
+    weight_decay: 1.0e-5  # L2正则系数
+  model:
+    hidden_sizes: [128, 128, 128, 128]  # 隐藏层尺寸
+    dropout_rate: 0.01  # dropout比例
+
+# ==============================================
+# 预测配置（可选）
+# ==============================================
+prediction:
+  # 预测时是否输出训练集结果（默认不输出，节省资源）
+  predict_train: false
